@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-background: #0a0a0b;
+  --bg-surface: #111113;
+  --bg-border: #1e1e22;
+  --color-accent: #00d4aa;
+  --color-accent-glow: #00d4aa26;
+  --text-primary: #f0f0f5;
+  --text-muted: #8a8a9a;
+  --error: #ff4d4f;
+  --success: #00c48c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-inter);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre {
+    font-family: var(--font-jetbrains-mono);
+  }
+}
+
+@layer components {
+  .glass {
+    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+  }
+
+  .glass-lg {
+    backdrop-filter: blur(32px);
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+  }
+
+  .gradient-text {
+    background: linear-gradient(to right, #00d4aa, #00d4aa99);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .container-max {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 30px #00d4aa33;
+  }
+
+  .glow-accent-lg {
+    box-shadow: 0 0 60px #00d4aa4d;
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass,
+  .glass-lg {
+    background-color: rgba(10, 10, 11, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
